@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Market Coordination</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="market.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="logo">
+      <h2>FarmGuard</h2>
+    </div>
+
+    <ul class="menu">
+
+      <li>
+        <a href="dashboard.html">
+          <i class="fa-solid fa-chart-line"></i>
+          Dashboard
+        </a>
+      </li>
+
+      <li>
+        <a href="produce.html">
+          <i class="fa-solid fa-seedling"></i>
+          Produce Management
+        </a>
+      </li>
+
+      <li>
+        <a href="storage.html">
+          <i class="fa-solid fa-warehouse"></i>
+          Storage Monitoring
+        </a>
+      </li>
+
+      <li class="active">
+        <a href="market.html">
+          <i class="fa-solid fa-truck"></i>
+          Market Coordination
+        </a>
+      </li>
+
+            <li>
+        <a href="#">
+          <i class="fa-solid fa-chart-pie"></i>
+          Reports & Analytics
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <i class="fa-solid fa-bell"></i>
+          Notifications
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <i class="fa-solid fa-user"></i>
+          Profile
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Logout
+        </a>
+      </li>
+
+
+    </ul>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+
+      <h1>Market Coordination</h1>
+
+      <input type="text"
+        id="searchInput"
+        placeholder="Search Sales...">
+
+    </div>
+
+    <!-- FORM SECTION -->
+    <div class="form-section">
+
+      <h2>Record Market Sale</h2>
+
+      <form id="marketForm">
+
+        <div class="input-group">
+          <label>Buyer Name</label>
+          <input type="text"
+            id="buyerName"
+            required>
+        </div>
+
+        <div class="input-group">
+          <label>Buyer Contact</label>
+          <input type="text"
+            id="buyerContact"
+            required>
+        </div>
+
+        <div class="input-group">
+          <label>Buyer Location</label>
+          <input type="text"
+            id="buyerLocation"
+            required>
+        </div>
+
+        <div class="input-group">
+          <label>Produce Sold</label>
+          <input type="text"
+            id="produceSold"
+            required>
+        </div>
+
+        <div class="input-group">
+          <label>Quantity</label>
+          <input type="text"
+            id="quantity"
+            required>
+        </div>
+
+        <div class="input-group">
+          <label>Price ($)</label>
+          <input type="number"
+            id="price"
+            required>
+        </div>
+
+        <div class="input-group">
+          <label>Date</label>
+          <input type="date"
+            id="saleDate"
+            required>
+        </div>
+
+        <button type="submit"
+          class="btn">
+          Record Sale
+        </button>
+
+      </form>
+
+    </div>
+
+    <!-- TABLE SECTION -->
+    <div class="table-section">
+
+      <h2>Sales Records</h2>
+
+      <table id="marketTable">
+
+        <thead>
+
+          <tr>
+            <th>Buyer</th>
+            <th>Produce</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="market.js"></script>
+
+</body>
+
+</html>

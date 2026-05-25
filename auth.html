@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login / Register</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<div class="auth-container">
+
+  <!-- LEFT SIDE -->
+  <div class="auth-left">
+    <h2>Welcome Back!</h2>
+    <p>Login to manage your farm and reduce post-harvest losses.</p>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="auth-right">
+
+    <!-- Toggle Buttons -->
+    <div class="tabs">
+      <button id="loginBtn" class="active">Login</button>
+      <button id="registerBtn">Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form action="dashboard.html" id="loginForm" class="form active">
+      <h3>Login</h3>
+
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="registerForm" class="form">
+      <h3>Create Account</h3>
+
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="text" placeholder="Phone Number" required>
+      <input type="password" placeholder="Password" required>
+
+      <button type="submit">Register</button>
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+const loginBtn = document.getElementById("loginBtn");
+const registerBtn = document.getElementById("registerBtn");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+
+loginBtn.onclick = () => {
+  loginBtn.classList.add("active");
+  registerBtn.classList.remove("active");
+  loginForm.classList.add("active");
+  registerForm.classList.remove("active");
+};
+
+registerBtn.onclick = () => {
+  registerBtn.classList.add("active");
+  loginBtn.classList.remove("active");
+  registerForm.classList.add("active");
+  loginForm.classList.remove("active");
+};
+</script>
+
+</body>
+</html>

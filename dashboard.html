@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Management Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  
+  <!-- Icons -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="logo">
+      <h2>FarmGuard</h2>
+    </div>
+
+    <ul class="menu">
+
+      <li class="active">
+        <a href="dashboard.html">
+          <i class="fa-solid fa-chart-line"></i>
+          Dashboard
+        </a>
+      </li>
+
+      <li>
+        <a href="produce.html">
+          <i class="fa-solid fa-seedling"></i>
+          Produce Management
+        </a>
+      </li>
+
+      <li>
+        <a href="storage.html">
+          <i class="fa-solid fa-warehouse"></i>
+          Storage Monitoring
+        </a>
+      </li>
+
+      <li>
+        <a href="market.html">
+          <i class="fa-solid fa-truck"></i>
+          Market Coordination
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <i class="fa-solid fa-chart-pie"></i>
+          Reports & Analytics
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <i class="fa-solid fa-bell"></i>
+          Notifications
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <i class="fa-solid fa-user"></i>
+          Profile
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Logout
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+
+      <div class="search-box">
+        <input type="text" placeholder="Search here...">
+      </div>
+
+      <div class="topbar-icons">
+
+        <i class="fa-solid fa-bell"></i>
+
+        <div class="profile">
+          <img src="assets/img/profile.jpg" alt="">
+          <span>Farmer John</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- DASHBOARD TITLE -->
+    <div class="dashboard-title">
+      <h1>Dashboard Overview</h1>
+      <p>Monitor produce, storage, and market activities in real time.</p>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards">
+
+      <div class="card">
+        <i class="fa-solid fa-seedling"></i>
+        <div>
+          <h2>250</h2>
+          <p>Total Produce</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-warehouse"></i>
+        <div>
+          <h2>180</h2>
+          <p>Stored Produce</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div>
+          <h2>12</h2>
+          <p>Spoilage Alerts</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-dollar-sign"></i>
+        <div>
+          <h2>$4,500</h2>
+          <p>Total Sales</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TABLE SECTION -->
+    <div class="table-section">
+
+      <div class="table-header">
+        <h2>Recent Produce Records</h2>
+      </div>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Produce</th>
+            <th>Quantity</th>
+            <th>Storage Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>Tomatoes</td>
+            <td>120kg</td>
+            <td><span class="safe">Safe</span></td>
+            <td>May 20, 2026</td>
+          </tr>
+
+          <tr>
+            <td>Maize</td>
+            <td>300kg</td>
+            <td><span class="warning">Warning</span></td>
+            <td>May 18, 2026</td>
+          </tr>
+
+          <tr>
+            <td>Potatoes</td>
+            <td>90kg</td>
+            <td><span class="critical">Critical</span></td>
+            <td>May 15, 2026</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script src="dashboard.js"></script>
+
+</body>
+
+</html>
