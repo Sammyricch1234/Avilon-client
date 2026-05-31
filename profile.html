@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Settings - FarmGuard</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="profile.css">
+  
+  <!-- Icons -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- API helper -->
+  <script src="api.js"></script>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="logo">
+      <h2>FarmGuard</h2>
+    </div>
+
+    <ul class="menu">
+
+      <li>
+        <a href="dashboard.html">
+          <i class="fa-solid fa-chart-line"></i>
+          Dashboard
+        </a>
+      </li>
+
+      <li>
+        <a href="produce.html">
+          <i class="fa-solid fa-seedling"></i>
+          Produce Management
+        </a>
+      </li>
+
+      <li>
+        <a href="storage.html">
+          <i class="fa-solid fa-warehouse"></i>
+          Storage Monitoring
+        </a>
+      </li>
+
+      <li>
+        <a href="market.html">
+          <i class="fa-solid fa-truck"></i>
+          Market Coordination
+        </a>
+      </li>
+
+      <li>
+        <a href="analytics.html">
+          <i class="fa-solid fa-chart-pie"></i>
+          Reports & Analytics
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <i class="fa-solid fa-bell"></i>
+          Notifications
+        </a>
+      </li>
+
+      <li class="active">
+        <a href="profile.html">
+          <i class="fa-solid fa-user"></i>
+          Profile
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Logout
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <h1>Profile Settings</h1>
+      <div class="topbar-icons">
+        <i class="fa-solid fa-bell"></i>
+        <div class="profile">
+          <img src="assets/img/profile.jpg" alt="">
+          <span>Farmer John</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE LAYOUT -->
+    <div class="profile-layout">
+      
+      <!-- Left side: Avatar -->
+      <div class="profile-card avatar-card">
+        <div class="avatar-container">
+          <div class="avatar-placeholder" id="avatarInitials">FJ</div>
+          <img src="assets/img/profile.jpg" alt="Profile Picture" id="avatarImage" style="display:none;">
+        </div>
+        <h2 id="userNameHeader">Farmer John</h2>
+        <p id="userEmailHeader">farmer.john@farmguard.com</p>
+        <span class="badge">Verified Farmer</span>
+      </div>
+
+      <!-- Right side: Form -->
+      <div class="profile-card form-card">
+        <h2>Edit Personal Profile</h2>
+        <p class="description">Keep your contact and credentials up-to-date.</p>
+        
+        <div id="statusMessage" style="margin-bottom: 20px; font-weight: bold; text-align: center; display: none;"></div>
+
+        <form id="profileForm" onsubmit="saveProfile(event)">
+          
+          <div class="form-group">
+            <label for="profileUsername">Username / ID (Read-only)</label>
+            <input type="text" id="profileUsername" disabled>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="profileFullName">Full Name</label>
+              <input type="text" id="profileFullName" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="profileEmail">Email Address (Read-only)</label>
+              <input type="email" id="profileEmail" disabled>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <h2>Change Password</h2>
+          <p class="description">Leave blank if you do not wish to update your password.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="profilePassword">New Password</label>
+              <input type="password" id="profilePassword" placeholder="Enter new password">
+            </div>
+            
+            <div class="form-group">
+              <label for="profileConfirmPassword">Confirm Password</label>
+              <input type="password" id="profileConfirmPassword" placeholder="Confirm new password">
+            </div>
+          </div>
+
+          <button type="submit" class="save-btn" id="saveProfileBtn">
+            <i class="fa-solid fa-floppy-disk"></i> Save Profile Settings
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="profile.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports & Analytics - FarmGuard</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="analytics.css">
+  
+  <!-- Icons -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- API helper -->
+  <script src="api.js"></script>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="logo">
+      <h2>FarmGuard</h2>
+    </div>
+
+    <ul class="menu">
+
+      <li>
+        <a href="dashboard.html">
+          <i class="fa-solid fa-chart-line"></i>
+          Dashboard
+        </a>
+      </li>
+
+      <li>
+        <a href="produce.html">
+          <i class="fa-solid fa-seedling"></i>
+          Produce Management
+        </a>
+      </li>
+
+      <li>
+        <a href="storage.html">
+          <i class="fa-solid fa-warehouse"></i>
+          Storage Monitoring
+        </a>
+      </li>
+
+      <li>
+        <a href="market.html">
+          <i class="fa-solid fa-truck"></i>
+          Market Coordination
+        </a>
+      </li>
+
+      <li class="active">
+        <a href="analytics.html">
+          <i class="fa-solid fa-chart-pie"></i>
+          Reports & Analytics
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <i class="fa-solid fa-bell"></i>
+          Notifications
+        </a>
+      </li>
+
+      <li>
+        <a href="profile.html">
+          <i class="fa-solid fa-user"></i>
+          Profile
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Logout
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <h1>Reports & Analytics</h1>
+      <div class="topbar-icons">
+        <i class="fa-solid fa-bell"></i>
+        <div class="profile">
+          <img src="assets/img/profile.jpg" alt="">
+          <span>Farmer John</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="analytics-summary">
+      <div class="summary-card">
+        <h3>Crops Registered</h3>
+        <p id="totalCrops">0</p>
+      </div>
+      <div class="summary-card">
+        <h3>Active Storages</h3>
+        <p id="activeStorages">0</p>
+      </div>
+      <div class="summary-card">
+        <h3>Critical Alerts</h3>
+        <p id="criticalAlerts" style="color: #e74c3c;">0</p>
+      </div>
+      <div class="summary-card">
+        <h3>Accumulated Revenue</h3>
+        <p id="totalRevenue">$0</p>
+      </div>
+    </div>
+
+    <!-- CHARTS GRID -->
+    <div class="charts-grid">
+      
+      <!-- Chart 1: Sales Trend -->
+      <div class="chart-card large">
+        <div class="chart-header">
+          <h2>Sales Trend & Performance</h2>
+          <p>Monthly overview of recorded sales revenue</p>
+        </div>
+        <div class="chart-container">
+          <canvas id="salesChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: Crop Distribution -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h2>Crop Varieties</h2>
+          <p>Distribution of registered crops</p>
+        </div>
+        <div class="chart-container">
+          <canvas id="cropChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 3: Storage Safety Condition -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h2>Storage Health Status</h2>
+          <p>Safe vs Warning vs Critical items</p>
+        </div>
+        <div class="chart-container">
+          <canvas id="storageStatusChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="analytics.js"></script>
+
+</body>
+
+</html>
