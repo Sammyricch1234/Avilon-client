@@ -138,7 +138,7 @@ form.addEventListener("submit", async function(e) {
 
 // DELETE STORAGE RECORD
 async function deleteStorage(id) {
-  if (!confirm("Are you sure you want to delete this storage record?")) return;
+  if (!(await showConfirmModal("Are you sure you want to delete this storage record?"))) return;
 
   try {
     await apiFetch(`/storage/${id}/`, {

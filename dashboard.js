@@ -31,10 +31,10 @@ async function loadDashboardData() {
       cards[1].querySelector("h2").textContent = data.stored_produce;
       cards[2].querySelector("h2").textContent = data.spoilage_alerts;
       
-      // Format total sales (e.g. $4,500)
-      const formattedSales = new Intl.NumberFormat("en-US", {
+      // Format total sales (e.g. ₦4,500)
+      const formattedSales = new Intl.NumberFormat("en-NG", {
         style: "currency",
-        currency: "USD",
+        currency: "NGN",
         maximumFractionDigits: 0
       }).format(data.total_sales);
       cards[3].querySelector("h2").textContent = formattedSales;

@@ -165,7 +165,7 @@ function resetFormState() {
 
 // DELETE PRODUCE
 async function deleteProduce(id) {
-  if (!confirm("Are you sure you want to delete this produce record?")) return;
+  if (!(await showConfirmModal("Are you sure you want to delete this produce record?"))) return;
 
   try {
     await apiFetch(`/produce/${id}/`, {

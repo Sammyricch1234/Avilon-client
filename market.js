@@ -46,6 +46,17 @@ async function loadSales() {
   }
 }
 
+// HELPER TO EXTRACT NUMERIC QUANTITY FOR PRICE CALCULATION
+function parseQuantityValue(qStr) {
+  if (!qStr) return 0;
+  const match = qStr.trim().match(/^([\d\.]+)/);
+  if (match) {
+    const val = parseFloat(match[1]);
+    return isNaN(val) ? 0 : val;
+  }
+  return 0;
+}
+
 // RENDER TABLE
 function renderSalesTable(items) {
   tableBody.innerHTML = "";
@@ -53,7 +64,7 @@ function renderSalesTable(items) {
   if (items.length === 0) {
     tableBody.innerHTML = `
       <tr>
-        <td colspan="7" style="text-align: center; color: #888; padding: 20px;">
+        <td colspan="8" style="text-align: center; color: #888; padding: 20px;">
           No sales records found. Add your first record above!
         </td>
       </tr>
@@ -69,17 +80,26 @@ function renderSalesTable(items) {
     const options = { year: 'numeric', month: 'short', day: 'numeric' };
     const formattedDate = new Date(item.sale_date).toLocaleDateString("en-US", options);
 
-    // Format Price
-    const formattedPrice = new Intl.NumberFormat("en-US", {
+    // Format Price (Price per Unit)
+    const formattedPrice = new Intl.NumberFormat("en-NG", {
       style: "currency",
-      currency: "USD"
+      currency: "NGN"
     }).format(item.price);
+
+    // Calculate and format Total Price
+    const qVal = parseQuantityValue(item.quantity);
+    const totalPrice = parseFloat(item.price) * qVal;
+    const formattedTotalPrice = new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: "NGN"
+    }).format(totalPrice);
 
     row.innerHTML = `
       <td>${escapeHtml(item.buyer_name)} <br><small style="color: #666;">${escapeHtml(item.buyer_contact)}</small></td>
       <td>${escapeHtml(item.produce_sold)}</td>
       <td>${escapeHtml(item.quantity)}</td>
       <td>${formattedPrice}</td>
+      <td>${formattedTotalPrice}</td>
       <td>${escapeHtml(item.buyer_location)}</td>
       <td>${formattedDate}</td>
       <td>
@@ -131,7 +151,7 @@ form.addEventListener("submit", async function(e) {
 
 // DELETE SALE RECORD
 async function deleteSale(id) {
-  if (!confirm("Are you sure you want to delete this sale record?")) return;
+  if (!(await showConfirmModal("Are you sure you want to delete this sale record?"))) return;
 
   try {
     await apiFetch(`/market/${id}/`, {

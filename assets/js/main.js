@@ -177,4 +177,23 @@
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
+  /**
+   * Dynamic Navbar Adaptation based on Auth Token
+   */
+  document.addEventListener('DOMContentLoaded', () => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      const authLinks = document.querySelectorAll('a[href="auth.html"]');
+      authLinks.forEach(link => {
+        link.href = 'dashboard.html';
+        const linkText = link.textContent.trim().toLowerCase();
+        if (linkText === 'login/register') {
+          link.textContent = 'Dashboard';
+        } else if (linkText === 'get started') {
+          link.textContent = 'Go to Dashboard';
+        }
+      });
+    }
+  });
+
 })();

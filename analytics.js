@@ -27,9 +27,9 @@ async function loadAnalyticsData() {
     document.getElementById("activeStorages").textContent = data.stored_produce;
     document.getElementById("criticalAlerts").textContent = data.spoilage_alerts;
     
-    const formattedRevenue = new Intl.NumberFormat("en-US", {
+    const formattedRevenue = new Intl.NumberFormat("en-NG", {
       style: "currency",
-      currency: "USD",
+      currency: "NGN",
       maximumFractionDigits: 0
     }).format(data.total_sales);
     document.getElementById("totalRevenue").textContent = formattedRevenue;
@@ -61,7 +61,7 @@ function renderSalesChart(monthlySalesData) {
     data: {
       labels: labels,
       datasets: [{
-        label: "Revenue ($)",
+        label: "Revenue (₦)",
         data: dataValues,
         borderColor: "#0d5c2f",
         backgroundColor: gradient,
@@ -86,7 +86,7 @@ function renderSalesChart(monthlySalesData) {
         tooltip: {
           callbacks: {
             label: function(context) {
-              return `Revenue: $${context.raw.toLocaleString()}`;
+              return `Revenue: ₦${context.raw.toLocaleString()}`;
             }
           }
         }
@@ -98,7 +98,7 @@ function renderSalesChart(monthlySalesData) {
           },
           ticks: {
             callback: function(value) {
-              return `$${value}`;
+              return `₦${value.toLocaleString()}`;
             }
           }
         },
