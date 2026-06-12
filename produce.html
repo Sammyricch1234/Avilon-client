@@ -99,6 +99,14 @@
       <input type="text" id="searchInput"
         placeholder="Search Produce...">
 
+      <div class="topbar-icons">
+        <i class="fa-solid fa-bell"></i>
+        <div class="profile">
+          <img src="assets/img/profile.jpg" alt="">
+          <span>Farmer John</span>
+        </div>
+      </div>
+
     </div>
 
     <!-- FORM SECTION -->
@@ -110,7 +118,9 @@
 
         <div class="input-group">
           <label>Crop Name</label>
-          <input type="text" id="cropName" required>
+          <select id="cropName" required>
+            <option value="">Loading tuber crops...</option>
+          </select>
         </div>
 
         <div class="input-group">

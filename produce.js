@@ -9,8 +9,34 @@ let editingId = null;
 
 // Initialize
 document.addEventListener("DOMContentLoaded", () => {
+  loadTuberCrops();
   loadProduce();
 });
+
+// LOAD TUBER CROPS FOR SELECT DROPDOWN
+async function loadTuberCrops() {
+  const selectElem = document.getElementById("cropName");
+  if (!selectElem) return;
+
+  try {
+    const data = await apiFetch("/tuber-crops/");
+    selectElem.innerHTML = '<option value="">Select Tuber Crop...</option>';
+    
+    if (data && data.length > 0) {
+      data.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.name;
+        option.textContent = item.name;
+        selectElem.appendChild(option);
+      });
+    } else {
+      selectElem.innerHTML = '<option value="">No tuber crops found</option>';
+    }
+  } catch (error) {
+    console.error("Failed to load tuber crops for dropdown:", error);
+    selectElem.innerHTML = '<option value="">Error loading tuber crops</option>';
+  }
+}
 
 // LOAD PRODUCE RECORDS
 async function loadProduce() {

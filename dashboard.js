@@ -2,22 +2,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   loadDashboardData();
-  
-  // Notification Bell Handler
-  const bell = document.querySelector(".topbar-icons i");
-  if (bell) {
-    bell.addEventListener("click", () => {
-      bell.classList.toggle("active");
-      
-      // Dynamic message based on actual warnings
-      const alertsVal = document.querySelector(".cards .card:nth-child(3) h2")?.textContent || "0";
-      if (parseInt(alertsVal) > 0) {
-        alert(`You have ${alertsVal} critical storage spoilage alerts! Please check Storage Monitoring.`);
-      } else {
-        alert("You have no new critical alerts. Your storage looks great!");
-      }
-    });
-  }
 });
 
 async function loadDashboardData() {

@@ -2,20 +2,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   loadAnalyticsData();
-  
-  // Notification Bell Alert Handler
-  const bell = document.querySelector(".topbar-icons i");
-  if (bell) {
-    bell.addEventListener("click", () => {
-      bell.classList.toggle("active");
-      const criticalCount = document.getElementById("criticalAlerts")?.textContent || "0";
-      if (parseInt(criticalCount) > 0) {
-        alert(`Attention: You currently have ${criticalCount} storage items in CRITICAL condition! Check your Storage Monitoring page.`);
-      } else {
-        alert("All systems normal. You have no critical alerts.");
-      }
-    });
-  }
 });
 
 async function loadAnalyticsData() {

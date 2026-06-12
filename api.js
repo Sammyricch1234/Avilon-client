@@ -120,6 +120,9 @@ if (!window.location.pathname.endsWith("auth.html")) {
         logout();
       });
     }
+
+    // Initialize notification badge and dropdown
+    setupNotifications();
   });
 }
 
@@ -370,6 +373,123 @@ function getInitials(name) {
     .fg-modal-btn-confirm.primary:hover {
       background: #094020;
     }
+
+    /* Notifications Dropdown and Badge */
+    .topbar-icons {
+      position: relative;
+    }
+    .bell-wrapper {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .bell-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      background: #e74c3c;
+      color: white;
+      font-size: 9px;
+      font-weight: bold;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid white;
+    }
+    .notification-dropdown {
+      position: absolute;
+      top: 45px;
+      right: 0;
+      width: 320px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      border: 1px solid #e1e7e3;
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: left;
+    }
+    .notification-dropdown.show {
+      display: flex;
+    }
+    .notification-header {
+      background: #0d5c2f;
+      color: white;
+      padding: 12px 16px;
+      font-weight: bold;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .notification-body {
+      max-height: 250px;
+      overflow-y: auto;
+    }
+    .notification-item {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f0f3f1;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: background-color 0.2s;
+      cursor: pointer;
+    }
+    .notification-item:hover {
+      background-color: #f5f9f6;
+    }
+    .notification-item.critical {
+      border-left: 4px solid #e74c3c;
+    }
+    .notification-item.warning {
+      border-left: 4px solid #f39c12;
+    }
+    .notification-item-icon {
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    .notification-item.critical .notification-item-icon {
+      color: #e74c3c;
+    }
+    .notification-item.warning .notification-item-icon {
+      color: #f39c12;
+    }
+    .notification-item-details {
+      flex: 1;
+    }
+    .notification-item-title {
+      font-weight: 700;
+      font-size: 12px;
+      color: #1a1a1a;
+      margin-bottom: 2px;
+    }
+    .notification-item-desc {
+      font-size: 11px;
+      color: #555;
+      line-height: 1.4;
+    }
+    .notification-item-time {
+      font-size: 10px;
+      color: #999;
+      margin-top: 4px;
+    }
+    .notification-empty {
+      padding: 24px 16px;
+      text-align: center;
+      color: #777;
+      font-size: 12px;
+    }
+    .notification-empty i {
+      font-size: 20px;
+      color: #2ecc71;
+      margin-bottom: 6px;
+      display: block;
+    }
   `;
   const styleEl = document.createElement('style');
   styleEl.textContent = css;
@@ -488,4 +608,166 @@ function showConfirmModal(message, title = 'Confirm Action', options = {}) {
     backdrop.querySelector('.fg-modal-btn-confirm').addEventListener('click', () => close(true));
   });
 }
+
+/**
+ * Setup Notifications Badging and Dropdown Panel Globally
+ */
+async function setupNotifications() {
+  const topbarIcons = document.querySelector(".topbar-icons");
+  if (!topbarIcons) return;
+
+  // Find bell icon
+  let bellIcon = topbarIcons.querySelector("i.fa-bell");
+  if (!bellIcon) return;
+
+  // Wrap the bell icon if it's not already wrapped
+  let bellWrapper = topbarIcons.querySelector(".bell-wrapper");
+  if (!bellWrapper) {
+    bellWrapper = document.createElement("div");
+    bellWrapper.className = "bell-wrapper";
+    bellIcon.parentNode.insertBefore(bellWrapper, bellIcon);
+    bellWrapper.appendChild(bellIcon);
+  }
+
+  // Create notifications dropdown panel
+  let dropdown = topbarIcons.querySelector(".notification-dropdown");
+  if (!dropdown) {
+    dropdown = document.createElement("div");
+    dropdown.className = "notification-dropdown";
+    topbarIcons.appendChild(dropdown);
+  }
+
+  // Set loading layout
+  dropdown.innerHTML = `
+    <div class="notification-header">
+      <span>Storage Spoilage Alerts</span>
+      <span class="notification-count-header" style="background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 10px; font-size: 11px;">0 Alerts</span>
+    </div>
+    <div class="notification-body">
+      <div class="notification-empty">
+        <i class="fa-solid fa-spinner fa-spin" style="color: #0d5c2f;"></i>
+        <p>Loading alerts...</p>
+      </div>
+    </div>
+  `;
+
+  // Toggle dropdown on click
+  bellWrapper.addEventListener("click", (e) => {
+    e.stopPropagation();
+    dropdown.classList.toggle("show");
+  });
+
+  // Hide dropdown when clicking elsewhere
+  document.addEventListener("click", (e) => {
+    if (!dropdown.contains(e.target) && !bellWrapper.contains(e.target)) {
+      dropdown.classList.remove("show");
+    }
+  });
+
+  try {
+    const storageRecords = await apiFetch("/storage/");
+    const alerts = [];
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    storageRecords.forEach(record => {
+      const expiry = new Date(record.expiry_date);
+      expiry.setHours(0,0,0,0);
+      const differenceDays = Math.ceil((expiry - today) / (1000 * 60 * 60 * 24));
+
+      if (differenceDays <= 7) {
+        let status = "warning";
+        let title = `Warning: ${record.produce_name} Near Expiry`;
+        let icon = "fa-solid fa-triangle-exclamation";
+        
+        if (differenceDays <= 3) {
+          status = "critical";
+          title = `Critical: ${record.produce_name} Spoilage Risk`;
+          icon = "fa-solid fa-circle-exclamation";
+        }
+        if (differenceDays < 0) {
+          status = "critical";
+          title = `Expired: ${record.produce_name} has Expired`;
+          icon = "fa-solid fa-circle-xmark";
+        }
+
+        let desc = `Stored in ${record.storage_type} at ${record.storage_location}. `;
+        if (differenceDays < 0) {
+          desc += `Expired ${Math.abs(differenceDays)} day${Math.abs(differenceDays) > 1 ? 's' : ''} ago.`;
+        } else if (differenceDays === 0) {
+          desc += `Expires today!`;
+        } else {
+          desc += `Expires in ${differenceDays} day${differenceDays > 1 ? 's' : ''} (${record.expiry_date}).`;
+        }
+
+        alerts.push({
+          id: record.id,
+          title: title,
+          desc: desc,
+          status: status,
+          icon: icon,
+          daysLeft: differenceDays
+        });
+      }
+    });
+
+    // Sort: critical/expired first (lowest daysLeft)
+    alerts.sort((a, b) => a.daysLeft - b.daysLeft);
+
+    // Update notifications badge
+    let badge = bellWrapper.querySelector(".bell-badge");
+    if (alerts.length > 0) {
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "bell-badge";
+        bellWrapper.appendChild(badge);
+      }
+      badge.textContent = alerts.length;
+      dropdown.querySelector(".notification-count-header").textContent = `${alerts.length} Alert${alerts.length > 1 ? 's' : ''}`;
+    } else {
+      if (badge) {
+        badge.remove();
+      }
+      dropdown.querySelector(".notification-count-header").textContent = `0 Alerts`;
+    }
+
+    // Populate body
+    const body = dropdown.querySelector(".notification-body");
+    body.innerHTML = "";
+
+    if (alerts.length > 0) {
+      alerts.forEach(alert => {
+        const item = document.createElement("div");
+        item.className = `notification-item ${alert.status}`;
+        item.innerHTML = `
+          <div class="notification-item-icon"><i class="${alert.icon}"></i></div>
+          <div class="notification-item-details">
+            <div class="notification-item-title">${alert.title}</div>
+            <div class="notification-item-desc">${alert.desc}</div>
+          </div>
+        `;
+        item.addEventListener("click", () => {
+          window.location.href = "storage.html";
+        });
+        body.appendChild(item);
+      });
+    } else {
+      body.innerHTML = `
+        <div class="notification-empty">
+          <i class="fa-solid fa-circle-check"></i>
+          <p>No storage alerts. All tubers are safe!</p>
+        </div>
+      `;
+    }
+  } catch (error) {
+    console.error("Failed to load notifications:", error);
+    dropdown.querySelector(".notification-body").innerHTML = `
+      <div class="notification-empty">
+        <i class="fa-solid fa-circle-exclamation" style="color: #e74c3c;"></i>
+        <p>Failed to load alerts.</p>
+      </div>
+    `;
+  }
+}
+
 

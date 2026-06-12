@@ -2,15 +2,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   loadProfileData();
-  
-  // Notification Bell Handler
-  const bell = document.querySelector(".topbar-icons i");
-  if (bell) {
-    bell.addEventListener("click", () => {
-      bell.classList.toggle("active");
-      alert("No new notifications.");
-    });
-  }
 });
 
 let currentUserData = null;
